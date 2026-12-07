@@ -24,11 +24,13 @@ export function TopNav() {
 
         <ul className="hidden items-center gap-6 text-sm md:flex">
           {NAV_LINKS.map((item) => (
-            <li
-              key={item.href}
-              className="text-ink-2 hover:text-ink rounded-full px-3 py-2 font-semibold"
-            >
-              <Link href={item.href}>{item.label}</Link>
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="text-ink-2 hover:text-ink rounded-full px-3 py-2 font-semibold"
+              >
+                {item.label}
+              </Link>
             </li>
           ))}
         </ul>
