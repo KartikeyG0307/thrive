@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { buttonStyles } from "../ui/button";
+import { buttonStyles } from "@/components/ui/button";
 const NAV_LINKS = [
   { label: "Browse gigs", href: "/gigs" },
   { label: "How it works", href: "/#how-it-works" },
@@ -42,7 +42,7 @@ export function TopNav() {
           >
             Log in
           </Link>
-          <Link href="/signup" className={`${buttonStyles("primary", "sm")} `}>
+          <Link href="/signup" className={buttonStyles("primary", "sm")}>
             Get started
           </Link>
         </div>

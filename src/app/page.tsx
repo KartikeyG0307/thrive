@@ -1,7 +1,48 @@
 import { TopNav } from "@/components/layouts/top-nav";
 import { buttonStyles } from "@/components/ui/button";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { Ghost, ShieldCheck } from "lucide-react";
+import { GigCard, type GigCardProps } from "@/components/gig/gig-card";
+import { Pill } from "@/components/ui/pill";
+type Gig = GigCardProps & { id: string };
+const gigs: Gig[] = [
+  {
+    id: "gig-1",
+    category: "Ai",
+    title: "Rate AI answers",
+    client: "Lumen Labs",
+    rating: 4.1,
+    pay: 250,
+    unit: "fixed",
+    minutes: 100,
+    skills: ["AI rating"],
+    due: "Due in 2 days",
+  },
+  {
+    id: "gig-2",
+    category: "Labeling",
+    title: "Labling Images",
+    client: "Hyrox",
+    rating: 4.2,
+    pay: 100,
+    unit: "per batch",
+    minutes: 120,
+    skills: ["tagging", "Basic English"],
+    due: "Due in 3 days",
+  },
+  {
+    id: "gig-3",
+    category: "Spreadsheets",
+    title: "Clean a 200 row data",
+    client: "IT Firm",
+    rating: 4.5,
+    pay: 150,
+    unit: "per task",
+    minutes: 125,
+    skills: ["MS excel", "Data entry"],
+    due: "Due in 4 days",
+  },
+];
 
 export default function Home() {
   return (
@@ -24,7 +65,7 @@ export default function Home() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/get-started" className={buttonStyles()}>
+            <Link href="/signup" className={buttonStyles()}>
               Start earning — it&apos;s free
             </Link>
             <Link href="/gigs" className={buttonStyles("secondary")}>
@@ -37,6 +78,23 @@ export default function Home() {
             Every client is checked before their gig reaches you. Real gigs
             never ask you to pay.
           </p>
+        </section>
+        <section>
+          <div className="mb-3 flex items-center gap-5">
+            <h2 className="text-2xl font-bold">Open today</h2>
+            <Pill>{gigs.length} gigs · updated 4 minutes ago</Pill>
+            <Link
+              href="/gigs"
+              className={`${buttonStyles("ghost", "sm")} ml-auto`}
+            >
+              See all gigs
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {gigs.map((item) => (
+              <GigCard key={item.id} {...item} />
+            ))}
+          </div>
         </section>
       </main>
     </>
