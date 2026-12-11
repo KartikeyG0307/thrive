@@ -8,11 +8,14 @@ import {
   BookOpen,
   ChevronRight,
 } from "lucide-react";
-import { GigCard, type GigCardProps } from "@/components/gig/gig-card";
+import {
+  GigCard,
+  type GigCardProps,
+  formatMinutes,
+} from "@/components/gig/gig-card";
 import { Footer } from "@/components/layouts/footer";
 import { FeatureCard } from "@/components/landing/feature-card";
 import { Pill } from "@/components/ui/pill";
-import { formatMinutes } from "@/components/gig/gig-card";
 
 type StarterGig = {
   title: string;
@@ -201,7 +204,7 @@ export default function Home() {
                   >
                     <span className="font-medium">{item.title}</span>
                     <span className="text-ink-2 ml-auto text-[13px]">
-                      {formatMinutes(item.minutes)} min
+                      {formatMinutes(item.minutes)}
                     </span>
                     <span className="font-mono font-bold">₹{item.pay}</span>
                   </li>
