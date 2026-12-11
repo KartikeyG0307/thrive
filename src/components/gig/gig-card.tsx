@@ -18,7 +18,7 @@ export type GigCardProps = {
 };
 
 // 15 → "15 min", 120 → "2 hr"
-function formatMinutes(minutes: number) {
+export function formatMinutes(minutes: number) {
   if (minutes < 60) return `${minutes} min`;
   const hrs = Math.floor(minutes / 60);
   const mins = minutes % 60;
