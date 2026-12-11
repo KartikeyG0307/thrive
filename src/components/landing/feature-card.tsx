@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-type FeatureCardProp = {
+type FeatureCardProps = {
   number: string;
   label: string;
   title: string;
@@ -14,7 +14,7 @@ export function FeatureCard({
   text,
   children,
   className = "",
-}: FeatureCardProp) {
+}: FeatureCardProps) {
   return (
     <article
       className={`border-line bg-surface flex flex-col rounded-lg border p-6 md:p-8 ${className}`}
